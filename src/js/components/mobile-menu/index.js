@@ -11,19 +11,24 @@ export default {
     const header = document.querySelector(HEADER_SELECTOR);
     if (!menu || !header) return;
 
+    const closeMenu = () => {
+      menu.classList.remove('is-open');
+      header.classList.remove('menu-open');
+      burger.setAttribute('aria-expanded', 'false');
+      burger.setAttribute('aria-label', 'Открыть меню');
+      document.body.style.overflow = '';
+    };
+
     burger.addEventListener('click', () => {
       const isOpen = menu.classList.toggle('is-open');
       header.classList.toggle('menu-open', isOpen);
+      burger.setAttribute('aria-expanded', String(isOpen));
+      burger.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
       document.body.style.overflow = isOpen ? 'hidden' : '';
     });
 
-    // Close menu on link click
     menu.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        menu.classList.remove('is-open');
-        header.classList.remove('menu-open');
-        document.body.style.overflow = '';
-      });
+      link.addEventListener('click', closeMenu);
     });
   },
 };

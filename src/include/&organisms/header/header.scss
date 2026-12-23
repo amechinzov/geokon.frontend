@@ -1,84 +1,145 @@
 .header {
   $root: &;
 
-  display: block;
+  height: rem(76);
+  background-color: $color-white;
+  border-bottom: 1px solid $color-border;
 
-  &__text {
-    font-size: 12px;
+  &__container,
+  &__content {
+    height: 100%;
   }
 
-  &__mobile-logo {
-    display: none;
-
-    @include media-breakpoint-down(md) {
-      display: flex;
-      align-items: center;
-      z-index: 101;
-    }
+  &__container {
+    max-width: rem(1280);
+    padding-right: rem(80);
+    padding-left: rem(80);
   }
 
   &__content {
-    @include media-breakpoint-down(md) {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    display: flex;
+    align-items: center;
+  }
+
+  &__logo {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    width: rem(113);
+    color: $color-primary;
+    text-decoration: none;
+
+    .icon,
+    svg {
+      display: block;
       width: 100%;
+      height: auto;
     }
   }
 
-  &__top {
-    display: flex;
-    justify-content: space-between;
-    margin: rem(16) 0;
+  &__menu {
+    display: contents;
+  }
 
-    @include media-breakpoint-down(md) {
-      display: none;
-    }
+  &__nav {
+    display: flex;
+    gap: rem(32);
+    align-items: center;
+    margin-right: auto;
+    margin-left: auto;
+    padding: 0 rem(24);
   }
 
   &__link {
+    color: $color-primary;
+    font-size: rem(15);
+    line-height: 1.4;
+    text-decoration: none;
+    white-space: nowrap;
+    @include defaultTransition(color);
+
+    @include hover {
+      color: $color-green;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: rem(20);
+    align-items: center;
+  }
+
+  &__contact {
     display: flex;
     align-items: center;
+    justify-content: center;
+    width: rem(20);
+    height: rem(20);
     color: $color-primary;
-    height: 100%;
+    @include defaultTransition(color);
 
-    & .icon {
-      margin-right: rem(8);
+    .icon,
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
     }
 
-    &:hover {
-      color: $color-light-green;
+    @include hover {
+      color: $color-green;
+    }
+  }
+
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: rem(42);
+    padding: 0 rem(22);
+    color: $color-white;
+    font-size: rem(14);
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    background-color: $color-green;
+    border-radius: rem(4);
+    @include defaultTransition(background-color);
+
+    @include hover {
+      background-color: $color-dark-green;
     }
   }
 
   &__burger {
     display: none;
+    flex-shrink: 0;
     align-items: center;
     justify-content: center;
     width: rem(48);
     height: rem(48);
-    background: none;
-    border: none;
-    cursor: pointer;
     padding: rem(8);
-    z-index: 101;
+    background: none;
+    border: 0;
+    cursor: pointer;
 
     span {
+      position: relative;
       display: block;
       width: rem(24);
       height: 2px;
       background-color: $color-primary;
-      position: relative;
       @include defaultTransition(background-color);
 
       &::before,
       &::after {
-        content: '';
         position: absolute;
         left: 0;
         width: 100%;
         height: 2px;
         background-color: $color-primary;
+        content: '';
         @include defaultTransition(transform);
       }
 
@@ -90,40 +151,62 @@
         top: rem(7);
       }
     }
+  }
 
-    @include media-breakpoint-down(md) {
-      display: flex;
+  @media (min-width: 1025px) and (max-width: 1200px) {
+    &__container {
+      padding-right: rem(24);
+      padding-left: rem(24);
+    }
+
+    &__nav {
+      gap: rem(16);
+      padding: 0 rem(16);
+    }
+
+    &__actions {
+      gap: rem(12);
+    }
+
+    &__button {
+      padding: 0 rem(16);
     }
   }
 
-  &__inner {
-    @include media-breakpoint-down(md) {
-      display: flex;
-      align-items: center;
+  @media (max-width: 1024.98px) {
+    &__container {
+      padding-right: rem(24);
+      padding-left: rem(24);
+    }
+
+    &__content {
       justify-content: space-between;
     }
-  }
 
-  &__menu {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    &-item {
-      margin: rem(24) rem(48);
+    &__logo {
+      position: relative;
+      z-index: 101;
+      width: rem(90);
     }
 
-    @include media-breakpoint-down(md) {
+    &__burger {
+      position: relative;
+      z-index: 101;
+      display: flex;
+    }
+
+    &__menu {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background-color: $color-white;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
       z-index: 100;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      gap: rem(40);
+      align-items: center;
+      justify-content: center;
+      padding: rem(96) rem(24) rem(40);
+      overflow-y: auto;
+      background-color: $color-white;
       opacity: 0;
       pointer-events: none;
       @include defaultTransition(opacity);
@@ -132,11 +215,39 @@
         opacity: 1;
         pointer-events: auto;
       }
+    }
 
-      &-item {
-        margin: rem(16) 0;
-        font-size: rem(20);
-      }
+    &__nav {
+      flex-direction: column;
+      gap: rem(24);
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    &__link {
+      font-size: rem(20);
+    }
+
+    &__actions {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+
+  @include media-breakpoint-down(md) {
+    &__container {
+      padding-right: rem(16);
+      padding-left: rem(16);
+    }
+
+    &__actions {
+      gap: rem(16);
+    }
+
+    &__button {
+      width: 100%;
+      margin-top: rem(8);
     }
   }
 

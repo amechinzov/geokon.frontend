@@ -1,56 +1,38 @@
 {
   "title": "Main",
   "header": {
-    "top": [
+    "logo": {
+      "name": "logos/logo_mobile"
+    },
+    "menu": [
+      { "text": "О компании", "href": "#about" },
+      { "text": "Услуги", "href": "#services" },
+      { "text": "Проекты", "href": "#projects" },
+      { "text": "Как мы работаем", "href": "#howWeWork" },
+      { "text": "Команда", "href": "#people" }
+    ],
+    "contacts": [
       {
-        "href": "mailto:info@mail.ru",
-        "text": "info@mail.ru",
-        "icon": {
-          "name": "16/mail"
-        }
+        "href": "tel:+73472926853",
+        "label": "Телефон",
+        "icon": { "name": "24/phone" }
       },
       {
-        "href": "#",
-        "image": {
-          "logo": true,
-          "src": "/img/logo.png",
-          "alt": "logo"
-        }
+        "href": "https://t.me/",
+        "label": "Telegram",
+        "external": true,
+        "icon": { "name": "24/telegram" }
       },
       {
-        "href": "tel:+7(999)999-99-99",
-        "text": "+7(999)999-99-99",
-        "icon": {
-          "name": "16/phone"
-        }
+        "href": "mailto:geokon02@mail.ru",
+        "label": "Email",
+        "icon": { "name": "24/mail" }
       }
     ],
-    "menu": [
-      {
-        "text": "Услуги",
-        "href": "#"
-      },
-      {
-        "text": "Проекты",
-        "href": "#"
-      },
-      {
-        "text": "О компании",
-        "href": "#"
-      },
-      {
-        "text": "Команда",
-        "href": "#"
-      },
-      {
-        "text": "Вакансии",
-        "href": "#"
-      },
-      {
-        "text": "Контакты",
-        "href": "#"
-      }
-    ]
+    "button": {
+      "text": "Разместить заказ",
+      "href": "#order"
+    }
   },
   "first": {
     "title": "BIM-проектирование\nзданий",

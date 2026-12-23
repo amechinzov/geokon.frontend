@@ -1,27 +1,36 @@
 {
   "header": {
-    "top": [
-      {
-        "href": "mailto:info@mail.ru",
-        "text": "info@mail.ru"
-      },
-      {
-        "href": "#",
-        "icon": {
-          "name": "logos/logo"
-        }
-      },
-      {
-        "href": "tel:+7(999)999-99-99",
-        "text": "+7(999)999-99-99"
-      }
-    ],
+    "logo": {
+      "name": "logos/logo_mobile"
+    },
     "menu": [
       { "text": "О компании", "href": "#about" },
       { "text": "Услуги", "href": "#services" },
       { "text": "Проекты", "href": "#projects" },
       { "text": "Как мы работаем", "href": "#howWeWork" },
       { "text": "Команда", "href": "#people" }
-    ]
+    ],
+    "contacts": [
+      {
+        "href": "tel:+73472926853",
+        "label": "Телефон",
+        "icon": { "name": "24/phone" }
+      },
+      {
+        "href": "https://t.me/",
+        "label": "Telegram",
+        "external": true,
+        "icon": { "name": "24/telegram" }
+      },
+      {
+        "href": "mailto:geokon02@mail.ru",
+        "label": "Email",
+        "icon": { "name": "24/mail" }
+      }
+    ],
+    "button": {
+      "text": "Разместить заказ",
+      "href": "#order"
+    }
   }
 }
